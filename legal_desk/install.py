@@ -295,7 +295,7 @@ def after_install():
 	setup_settings()
 	sync_custom_fields()
 	frappe.db.commit()
-	print(_("LegalDesk installed. Open /desk/legaldesk to get started."))
+	print(_("LegalDesk installed. Open /app/legaldesk to get started."))
 
 
 def after_migrate():

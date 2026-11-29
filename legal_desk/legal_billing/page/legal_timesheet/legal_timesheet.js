@@ -97,7 +97,7 @@ legal.Timesheet = class Timesheet {
 		const body = rows
 			.map((m) => {
 				const total = data.entries.filter((e) => e.matter === m).reduce((s, e) => s + flt(e.hours), 0);
-				return `<tr><td class="legal-sheet__matter"><a href="/desk/legal-matter/${encodeURIComponent(m)}">${legal.escape(titles[m] || m)}</a></td>${days.map((d) => cell(m, d)).join("")}<td class="legal-sheet__total">${flt(total, 2)}</td></tr>`;
+				return `<tr><td class="legal-sheet__matter"><a href="/app/legal-matter/${encodeURIComponent(m)}">${legal.escape(titles[m] || m)}</a></td>${days.map((d) => cell(m, d)).join("")}<td class="legal-sheet__total">${flt(total, 2)}</td></tr>`;
 			})
 			.join("");
 		const totals = days.map((d) => `<td class="legal-sheet__total">${flt(data.entries.filter((e) => e.entry_date === d).reduce((s, e) => s + flt(e.hours), 0), 2) || ""}</td>`).join("");
@@ -148,7 +148,7 @@ legal.Timesheet = class Timesheet {
 						e.billable ? "" : "· " + __("non-billable")
 					}</div></td><td>${legal.pill(e.status)}</td><td class="text-right">${
 						e.status === "Unbilled"
-							? `<a class="btn btn-xs btn-default" href="/desk/legal-time-entry/${encodeURIComponent(e.name)}">${__("Edit")}</a> <button class="btn btn-xs btn-danger" data-delete="${e.name}">${__("Delete")}</button>`
+							? `<a class="btn btn-xs btn-default" href="/app/legal-time-entry/${encodeURIComponent(e.name)}">${__("Edit")}</a> <button class="btn btn-xs btn-danger" data-delete="${e.name}">${__("Delete")}</button>`
 							: ""
 					}</td></tr>`
 				)

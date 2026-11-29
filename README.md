@@ -181,7 +181,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/LegalDesk --branch version-16
+bench get-app https://github.com/usama425/LegalDesk --branch version-15
 
 # install on any site (ERPNext is optional)
 bench --site your-site.local install-app legal_desk
@@ -205,7 +205,7 @@ On install, LegalDesk creates:
 
 ## Getting started
 
-1. Open **LegalDesk** from the apps screen (the sidebar on v14), or go to `/desk/legaldesk`.
+1. Open **LegalDesk** from the apps screen (the sidebar on v14), or go to `/app/legaldesk`.
 2. To try everything at once, open **LegalDesk Settings** and click **Load Sample Data**. It builds a sample firm, Hartley & Mehta LLP, in the background (about a minute):
    - five lawyers and paralegals with logins (`…@hartleymehta.example`), an accounts user, and three courts (two with court holidays)
    - eight clients and eight matters across the billing arrangements: hourly with a budget, capped fee, fixed fee, contingency, a confidential acquisition with an ethical wall, and a closed lease

@@ -81,7 +81,7 @@ legal.Diary = class Diary {
 	render(data) {
 		const today = frappe.datetime.get_today();
 		this.page.set_title(`${__("Diary")} · ${legal.date(data.start)} – ${legal.date(data.end)}`);
-		const link = (doctype, name, label) => `<a href="/desk/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${legal.escape(label || name)}</a>`;
+		const link = (doctype, name, label) => `<a href="/app/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${legal.escape(label || name)}</a>`;
 		const overdue = data.overdue.length
 			? `<div class="legal-diary__missed"><b>${__("Missed Deadlines")}</b>${data.overdue
 					.map((d) => `<div class="legal-diary__item">${legal.pill(d.priority)} ${legal.date(d.due_date)} · ${link("Legal Deadline", d.name, d.title)} · ${link("Legal Matter", d.matter, d.matter_title)}

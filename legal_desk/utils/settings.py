@@ -17,7 +17,7 @@ def setting(fieldname, default=None):
 
 
 def settings_link() -> str:
-	return '<a href="/desk/legaldesk-settings">' + _("LegalDesk Settings") + "</a>"
+	return '<a href="/app/legaldesk-settings">' + _("LegalDesk Settings") + "</a>"
 
 
 def erpnext_installed() -> bool:

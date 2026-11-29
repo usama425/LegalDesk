@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "legal_desk",
 		"logo": "/assets/legal_desk/images/legaldesk-logo.svg",
 		"title": "LegalDesk",
-		"route": "/desk/legaldesk",
+		"route": "/app/legaldesk",
 		"has_permission": "legal_desk.utils.permissions.has_app_permission",
 	}
 ]

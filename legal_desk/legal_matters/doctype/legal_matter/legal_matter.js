@@ -73,8 +73,8 @@ frappe.ui.form.on("Legal Matter", {
 				? `<div class="legal-bar"><div class="legal-bar__fill ${d.budget_used >= 100 ? "legal-bar__fill--over" : d.budget_used >= 80 ? "legal-bar__fill--warn" : ""}" style="width:${Math.min(d.budget_used, 100)}%"></div></div>`
 				: "";
 			const upcoming = [
-				...d.hearings.map((h) => `<li>${legal.pill(h.hearing_type, "blue")} <a href="/desk/legal-hearing/${encodeURIComponent(h.name)}">${legal.date(h.hearing_date)} ${h.start_time}</a> · ${legal.escape(h.court)}</li>`),
-				...d.deadlines.map((x) => `<li>${legal.pill(x.priority)} <a href="/desk/legal-deadline/${encodeURIComponent(x.name)}">${legal.date(x.due_date)}</a> · ${legal.escape(x.title)}</li>`),
+				...d.hearings.map((h) => `<li>${legal.pill(h.hearing_type, "blue")} <a href="/app/legal-hearing/${encodeURIComponent(h.name)}">${legal.date(h.hearing_date)} ${h.start_time}</a> · ${legal.escape(h.court)}</li>`),
+				...d.deadlines.map((x) => `<li>${legal.pill(x.priority)} <a href="/app/legal-deadline/${encodeURIComponent(x.name)}">${legal.date(x.due_date)}</a> · ${legal.escape(x.title)}</li>`),
 			].join("");
 			const $section = $(`<div class="legal-matter-dash">
 				<div class="legal-kpis">

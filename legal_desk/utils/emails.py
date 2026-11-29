@@ -20,7 +20,7 @@ def firm_context() -> dict:
 		"email": settings.email,
 		"portal": get_url("/my-cases"),
 		"portal_on": cint(settings.enable_client_portal),
-		"desk": get_url("/desk/legaldesk"),
+		"desk": get_url("/app/legaldesk"),
 	}
 
 
@@ -76,7 +76,7 @@ def send_hearing_reminder(hearing, users, days_left: int, for_client: bool = Fal
 			"firm": firm_context(),
 			"link": case_link(hearing.matter)
 			if for_client
-			else get_url(f"/desk/legal-hearing/{hearing.name}"),
+			else get_url(f"/app/legal-hearing/{hearing.name}"),
 		},
 		reference=("Legal Hearing", hearing.name),
 	)
@@ -97,7 +97,7 @@ def send_deadline_reminder(deadline, users, days_left: int) -> bool:
 			"doc": deadline,
 			"days_left": days_left,
 			"firm": firm_context(),
-			"link": get_url(f"/desk/legal-deadline/{deadline.name}"),
+			"link": get_url(f"/app/legal-deadline/{deadline.name}"),
 		},
 		reference=("Legal Deadline", deadline.name),
 	)
@@ -114,7 +114,7 @@ def send_daily_digest(keeper, hearings, deadlines, today) -> bool:
 			"deadlines": deadlines,
 			"today": today,
 			"firm": firm_context(),
-			"diary": get_url("/desk/legal-diary"),
+			"diary": get_url("/app/legal-diary"),
 		},
 	)
 

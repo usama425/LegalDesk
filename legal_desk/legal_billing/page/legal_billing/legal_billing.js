@@ -32,7 +32,7 @@ legal.Billing = class Billing {
 		const body = rows
 			.map(
 				(r) => `<tr>
-					<td><a href="/desk/legal-matter/${encodeURIComponent(r.name)}">${legal.escape(r.matter_title)}</a><div class="text-muted small">${legal.escape(r.client_name)} · ${legal.escape(r.lawyer || "")}</div></td>
+					<td><a href="/app/legal-matter/${encodeURIComponent(r.name)}">${legal.escape(r.matter_title)}</a><div class="text-muted small">${legal.escape(r.client_name)} · ${legal.escape(r.lawyer || "")}</div></td>
 					<td>${legal.escape(__(r.billing_type))}</td>
 					<td class="text-right">${flt(r.hours, 1)}</td>
 					<td class="text-right">${legal.money(r.time_amount)}</td>
