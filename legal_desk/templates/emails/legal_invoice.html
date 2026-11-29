@@ -1,0 +1,15 @@
+{%- set label = "color:#6b7280;padding:6px 14px 6px 0" -%}
+<p>{{ _("Hello,") }}</p>
+<p>{{ _("Please find attached invoice {0} for {1}.").format("<b>" ~ doc.name ~ "</b>", "<b>" ~ doc.matter_title ~ "</b>") }}</p>
+<table style="border-collapse:collapse;margin:12px 0">
+	<tr><td style="{{ label }}">{{ _("Invoice date") }}</td><td>{{ frappe.format(doc.invoice_date, "Date") }}</td></tr>
+	<tr><td style="{{ label }}">{{ _("Invoice total") }}</td><td><b>{{ frappe.format(doc.grand_total, "Currency") }}</b></td></tr>
+	{% if doc.trust_applied %}<tr><td style="{{ label }}">{{ _("Paid from money held in trust") }}</td><td>{{ frappe.format(doc.trust_applied, "Currency") }}</td></tr>{% endif %}
+	{% if doc.paid_amount %}<tr><td style="{{ label }}">{{ _("Already paid") }}</td><td>{{ frappe.format(doc.paid_amount, "Currency") }}</td></tr>{% endif %}
+	<tr><td style="{{ label }}">{{ _("To pay") }}</td><td><b>{{ frappe.format(doc.outstanding_amount, "Currency") }}</b></td></tr>
+	{% if doc.outstanding_amount > 0 %}<tr><td style="{{ label }}">{{ _("Due by") }}</td><td>{{ frappe.format(doc.due_date, "Date") }}</td></tr>{% endif %}
+</table>
+{% if doc.outstanding_amount <= 0 %}<p>{{ _("Nothing is due: this invoice has been settled in full.") }}</p>{% endif %}
+{% if firm.portal_on %}<p><a href="{{ link }}">{{ _("See your case and invoices online") }}</a></p>{% endif %}
+<p>{{ _("Thank you for your instructions.") }}</p>
+<p>{{ firm.name }}</p>

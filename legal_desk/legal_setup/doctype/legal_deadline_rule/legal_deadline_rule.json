@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:rule_name",
+ "creation": "2026-11-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "rule_name",
+  "trigger",
+  "deadline_title",
+  "deadline_type",
+  "column_break_1",
+  "days",
+  "count",
+  "direction",
+  "roll_to_court_day",
+  "column_break_2",
+  "practice_area",
+  "priority",
+  "is_active",
+  "section_break_3",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "label": "Rule",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Judgment Delivered",
+   "fieldname": "trigger",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "When",
+   "options": "Matter Opened\nHearing Scheduled\nJudgment Delivered\nOrder Made",
+   "reqd": 1
+  },
+  {
+   "description": "E.g. File the appeal.",
+   "fieldname": "deadline_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Deadline",
+   "reqd": 1
+  },
+  {
+   "default": "Court Filing",
+   "fieldname": "deadline_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Court Filing\nLimitation Period\nAppeal\nResponse\nHearing Preparation\nCompliance\nInternal",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Days",
+   "reqd": 1
+  },
+  {
+   "default": "Calendar Days",
+   "fieldname": "count",
+   "fieldtype": "Select",
+   "label": "Counted In",
+   "options": "Calendar Days\nCourt Days",
+   "reqd": 1
+  },
+  {
+   "default": "After",
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Before or After",
+   "options": "After\nBefore",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "A deadline that lands on a day the court is closed moves to the next court day (or the previous one, for deadlines before an event).",
+   "fieldname": "roll_to_court_day",
+   "fieldtype": "Check",
+   "label": "Move Off Weekends and Court Holidays"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "practice_area",
+   "fieldtype": "Link",
+   "label": "Only for Practice Area",
+   "options": "Legal Practice Area"
+  },
+  {
+   "default": "High",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Setup",
+ "name": "Legal Deadline Rule",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Managing Partner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

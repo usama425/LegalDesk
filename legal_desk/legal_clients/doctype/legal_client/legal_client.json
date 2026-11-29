@@ -1,0 +1,414 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-12 10:00:00.000000",
+ "default_print_format": "LegalDesk Trust Statement",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "client_name",
+  "client_type",
+  "client_code",
+  "status",
+  "column_break_2",
+  "email",
+  "phone",
+  "website",
+  "tax_id",
+  "column_break_3",
+  "address",
+  "city",
+  "country",
+  "section_break_4",
+  "contact_person",
+  "contact_designation",
+  "column_break_5",
+  "contact_email",
+  "contact_phone",
+  "section_break_6",
+  "originating_lawyer",
+  "intake_date",
+  "column_break_7",
+  "referral_source",
+  "tab_break_8",
+  "billing_email",
+  "payment_terms_days",
+  "column_break_9",
+  "discount_percent",
+  "ledes_billing",
+  "section_break_10",
+  "open_matters",
+  "unbilled_amount",
+  "column_break_11",
+  "outstanding_amount",
+  "trust_balance",
+  "tab_break_12",
+  "aliases",
+  "section_break_13",
+  "related_parties",
+  "tab_break_14",
+  "section_break_15",
+  "portal_users",
+  "section_break_16",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Client"
+  },
+  {
+   "default": "CL-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CL-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Client Name",
+   "reqd": 1
+  },
+  {
+   "default": "Company",
+   "fieldname": "client_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Company\nIndividual\nGovernment\nNon-Profit",
+   "reqd": 1
+  },
+  {
+   "description": "Short code used in LEDES files; created from the name when left empty.",
+   "fieldname": "client_code",
+   "fieldtype": "Data",
+   "label": "Client ID",
+   "no_copy": 1,
+   "unique": 1
+  },
+  {
+   "default": "Prospect",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Prospect\nActive\nFormer Client",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Tax ID"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Contact Person"
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "contact_designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Intake"
+  },
+  {
+   "fieldname": "originating_lawyer",
+   "fieldtype": "Link",
+   "label": "Brought In By",
+   "options": "Legal Timekeeper"
+  },
+  {
+   "default": "Today",
+   "fieldname": "intake_date",
+   "fieldtype": "Date",
+   "label": "Client Since"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "referral_source",
+   "fieldtype": "Data",
+   "label": "How They Found Us"
+  },
+  {
+   "fieldname": "tab_break_8",
+   "fieldtype": "Tab Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "billing_email",
+   "fieldtype": "Data",
+   "label": "Send Invoices To",
+   "options": "Email"
+  },
+  {
+   "description": "Empty = the firm's default.",
+   "fieldname": "payment_terms_days",
+   "fieldtype": "Int",
+   "label": "Payment Terms (Days)"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "discount_percent",
+   "fieldtype": "Percent",
+   "label": "Standard Discount (%)"
+  },
+  {
+   "fieldname": "ledes_billing",
+   "fieldtype": "Check",
+   "label": "Wants LEDES Invoice Files"
+  },
+  {
+   "description": "Kept up to date automatically.",
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "open_matters",
+   "fieldtype": "Int",
+   "label": "Open Matters",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "unbilled_amount",
+   "fieldtype": "Currency",
+   "label": "Unbilled Work",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Owed to the Firm",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "trust_balance",
+   "fieldtype": "Currency",
+   "label": "Held in Trust",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_12",
+   "fieldtype": "Tab Break",
+   "label": "Conflicts"
+  },
+  {
+   "description": "Former names, trading names, spellings in other languages: one per line. Conflict checks search them too.",
+   "fieldname": "aliases",
+   "fieldtype": "Small Text",
+   "label": "Other Names"
+  },
+  {
+   "description": "Parent companies, subsidiaries, directors, shareholders, family members: acting against them may be a conflict too.",
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Related People and Companies"
+  },
+  {
+   "fieldname": "related_parties",
+   "fieldtype": "Table",
+   "label": "Related Parties",
+   "options": "Legal Client Related Party"
+  },
+  {
+   "fieldname": "tab_break_14",
+   "fieldtype": "Tab Break",
+   "label": "Client Portal"
+  },
+  {
+   "description": "These logins see the client's matters at /my-cases. Use <b>Give Portal Access</b> to create a login for an email.",
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "portal_users",
+   "fieldtype": "Table",
+   "label": "Portal Users",
+   "options": "Legal Client User"
+  },
+  {
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Internal Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Clients",
+ "name": "Legal Client",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Managing Partner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accounts",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "client_name,client_code,email",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "client_name",
+ "track_changes": 1
+}

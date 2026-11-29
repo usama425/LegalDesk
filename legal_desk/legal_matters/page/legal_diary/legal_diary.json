@@ -1,0 +1,33 @@
+{
+ "content": null,
+ "creation": "2026-11-12 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "calendar",
+ "idx": 0,
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Matters",
+ "name": "legal-diary",
+ "owner": "Administrator",
+ "page_name": "legal-diary",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Legal Managing Partner"
+  },
+  {
+   "role": "Legal Lawyer"
+  },
+  {
+   "role": "Legal Staff"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Diary"
+}

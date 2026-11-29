@@ -1,0 +1,28 @@
+{%- set th = "text-align:left;color:#6b7280;font-weight:600;border-bottom:1px solid #e5e7eb;padding:6px 8px 6px 0" -%}
+{%- set td = "border-bottom:1px solid #f1f5f9;padding:8px 8px 8px 0;vertical-align:top" -%}
+<p>{{ _("Good morning {0},").format(keeper.full_name) }}</p>
+<p>{{ _("Here is what is in your diary for today and tomorrow.") }}</p>
+{% if hearings %}
+<h3 style="margin:18px 0 6px">{{ _("Hearings") }}</h3>
+<table style="border-collapse:collapse;width:100%">
+	<tr><th style="{{ th }}">{{ _("When") }}</th><th style="{{ th }}">{{ _("Matter") }}</th><th style="{{ th }}">{{ _("Court") }}</th></tr>
+	{% for h in hearings %}
+	<tr><td style="{{ td }}"><b>{{ _("Today") if h.hearing_date == today else _("Tomorrow") }}</b> {{ h.start_time }}</td>
+		<td style="{{ td }}">{{ h.matter_title }}<br><span style="color:#6b7280">{{ _(h.hearing_type) }}</span></td>
+		<td style="{{ td }}">{{ h.court }}{% if h.courtroom %}, {{ h.courtroom }}{% endif %}</td></tr>
+	{% endfor %}
+</table>
+{% endif %}
+{% if deadlines %}
+<h3 style="margin:18px 0 6px">{{ _("Deadlines") }}</h3>
+<table style="border-collapse:collapse;width:100%">
+	<tr><th style="{{ th }}">{{ _("Due") }}</th><th style="{{ th }}">{{ _("What") }}</th><th style="{{ th }}">{{ _("Priority") }}</th></tr>
+	{% for d in deadlines %}
+	<tr><td style="{{ td }}">{% if d.status == "Missed" or d.due_date < today %}<b style="color:#b91c1c">{{ _("Missed") }} · {{ frappe.format(d.due_date, "Date") }}</b>{% elif d.due_date == today %}<b>{{ _("Today") }}</b>{% else %}{{ _("Tomorrow") }}{% endif %}</td>
+		<td style="{{ td }}"><b>{{ d.title }}</b><br><span style="color:#6b7280">{{ d.matter_title }}</span></td>
+		<td style="{{ td }}">{{ _(d.priority) }}</td></tr>
+	{% endfor %}
+</table>
+{% endif %}
+<p style="margin-top:18px"><a href="{{ diary }}">{{ _("Open the Diary") }}</a></p>
+<p style="color:#6b7280">{{ firm.name }}</p>

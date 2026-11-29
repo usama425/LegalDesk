@@ -1,0 +1,378 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "matter",
+  "matter_title",
+  "client",
+  "column_break_1",
+  "hearing_date",
+  "start_time",
+  "duration",
+  "end_time",
+  "column_break_2",
+  "hearing_type",
+  "status",
+  "section_break_3",
+  "court",
+  "courtroom",
+  "column_break_4",
+  "judge",
+  "case_number",
+  "column_break_5",
+  "appearing_lawyer",
+  "notify_client",
+  "section_break_6",
+  "agenda",
+  "column_break_7",
+  "preparation_notes",
+  "section_break_8",
+  "outcome_type",
+  "outcome",
+  "column_break_9",
+  "share_outcome_with_client",
+  "previous_hearing",
+  "next_hearing",
+  "cancellation_reason",
+  "reminders_sent",
+  "starts_at",
+  "ends_at",
+  "title",
+  "color"
+ ],
+ "fields": [
+  {
+   "default": "HRG-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "HRG-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Matter",
+   "options": "Legal Matter",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "matter.matter_title",
+   "fieldname": "matter_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Matter Title",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "matter.client",
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Client",
+   "options": "Legal Client",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hearing_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "default": "09:00:00",
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Time",
+   "reqd": 1
+  },
+  {
+   "default": "60",
+   "fieldname": "duration",
+   "fieldtype": "Int",
+   "label": "Expected Length (Minutes)"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "label": "Ends About",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Mention",
+   "fieldname": "hearing_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "First Appearance\nMention\nMotion\nEvidence\nArguments\nTrial\nJudgment\nMediation\nArbitration Session\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "Scheduled",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Scheduled\nHeld\nAdjourned\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Court"
+  },
+  {
+   "fieldname": "court",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Court",
+   "options": "Legal Court",
+   "reqd": 1
+  },
+  {
+   "fieldname": "courtroom",
+   "fieldtype": "Data",
+   "label": "Courtroom / Bench"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "judge",
+   "fieldtype": "Data",
+   "label": "Judge"
+  },
+  {
+   "fieldname": "case_number",
+   "fieldtype": "Data",
+   "label": "Case Number"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "appearing_lawyer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Appearing Lawyer",
+   "options": "Legal Timekeeper"
+  },
+  {
+   "fieldname": "notify_client",
+   "fieldtype": "Check",
+   "label": "Remind the Client"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Preparation"
+  },
+  {
+   "fieldname": "agenda",
+   "fieldtype": "Small Text",
+   "label": "Purpose"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "preparation_notes",
+   "fieldtype": "Small Text",
+   "label": "Preparation Notes"
+  },
+  {
+   "depends_on": "eval:doc.status!='Scheduled'",
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "outcome_type",
+   "fieldtype": "Select",
+   "label": "Result",
+   "no_copy": 1,
+   "options": "\nAdjourned\nOrder Reserved\nOrder Made\nJudgment Delivered\nSettled\nDismissed\nWithdrawn\nOther",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Text Editor",
+   "label": "What Happened",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "share_outcome_with_client",
+   "fieldtype": "Check",
+   "label": "Show the Outcome to the Client"
+  },
+  {
+   "fieldname": "previous_hearing",
+   "fieldtype": "Link",
+   "label": "Previous Hearing",
+   "no_copy": 1,
+   "options": "Legal Hearing",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_hearing",
+   "fieldtype": "Link",
+   "label": "Next Hearing",
+   "no_copy": 1,
+   "options": "Legal Hearing",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.status=='Cancelled'",
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Small Text",
+   "label": "Why It Was Cancelled",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reminders_sent",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Reminders Sent",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "starts_at",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Starts",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ends_at",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Ends",
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Colour",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Matters",
+ "name": "Legal Hearing",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Managing Partner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "starts_at",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

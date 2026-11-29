@@ -1,0 +1,31 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-11-12 10:00:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Billing",
+ "name": "Legal Matter Profitability",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Legal Matter",
+ "report_name": "Legal Matter Profitability",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Legal Managing Partner"
+  },
+  {
+   "role": "Legal Accounts"
+  }
+ ]
+}

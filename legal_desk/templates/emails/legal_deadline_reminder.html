@@ -1,0 +1,14 @@
+{%- set label = "color:#6b7280;padding:6px 14px 6px 0;vertical-align:top" -%}
+<p>{% if days_left < 0 %}<b style="color:#b91c1c">{{ _("This deadline was missed and needs attention now.") }}</b>
+{%- elif days_left == 0 %}<b>{{ _("This deadline is due today.") }}</b>
+{%- else %}{{ _("This deadline is due in {0} days.").format(days_left) }}{% endif %}</p>
+<table style="border-collapse:collapse;margin:12px 0">
+	<tr><td style="{{ label }}">{{ _("What") }}</td><td><b>{{ doc.title }}</b></td></tr>
+	<tr><td style="{{ label }}">{{ _("Matter") }}</td><td>{{ doc.matter_title }} ({{ doc.matter }})</td></tr>
+	<tr><td style="{{ label }}">{{ _("Due") }}</td><td>{{ frappe.format(doc.due_date, "Date") }}{% if doc.due_time %} {{ short_time(doc.due_time) }}{% endif %}</td></tr>
+	<tr><td style="{{ label }}">{{ _("Type") }}</td><td>{{ _(doc.deadline_type) }}</td></tr>
+	<tr><td style="{{ label }}">{{ _("Priority") }}</td><td>{{ _(doc.priority) }}</td></tr>
+</table>
+{% if doc.notes %}<p style="white-space:pre-line">{{ doc.notes }}</p>{% endif %}
+<p><a href="{{ link }}">{{ _("Open the deadline") }}</a></p>
+<p>{{ firm.name }}</p>

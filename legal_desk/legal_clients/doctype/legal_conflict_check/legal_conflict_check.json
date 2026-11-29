@@ -1,0 +1,261 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-12 10:00:00.000000",
+ "default_print_format": "LegalDesk Conflict Check",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "prospective_client",
+  "client",
+  "practice_area",
+  "column_break_1",
+  "status",
+  "requested_by",
+  "checked_on",
+  "section_break_2",
+  "matter_description",
+  "section_break_3",
+  "search_terms",
+  "section_break_4",
+  "hit_count",
+  "results",
+  "section_break_5",
+  "decision_notes",
+  "consent_document",
+  "column_break_6",
+  "decided_by",
+  "decided_on",
+  "matter"
+ ],
+ "fields": [
+  {
+   "default": "CC-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CC-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "description": "The person or company who wants to instruct the firm.",
+   "fieldname": "prospective_client",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Client",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Existing Client Record",
+   "options": "Legal Client"
+  },
+  {
+   "fieldname": "practice_area",
+   "fieldtype": "Link",
+   "label": "Practice Area",
+   "options": "Legal Practice Area"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nPossible Conflict\nNo Conflict Found\nCleared\nWaived\nDeclined",
+   "read_only": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_on",
+   "fieldtype": "Datetime",
+   "label": "Last Checked",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "matter_description",
+   "fieldtype": "Small Text",
+   "label": "What the Matter Is About",
+   "reqd": 1
+  },
+  {
+   "description": "Everyone involved: the client, its related companies and people, the other side and their lawyers. The client is added automatically.",
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Who Is Involved"
+  },
+  {
+   "fieldname": "search_terms",
+   "fieldtype": "Table",
+   "label": "Names to Check",
+   "options": "Legal Conflict Search Term"
+  },
+  {
+   "depends_on": "eval:doc.status!='Draft'",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "hit_count",
+   "fieldtype": "Int",
+   "label": "Possible Matches",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "results",
+   "fieldtype": "Table",
+   "label": "Matches",
+   "no_copy": 1,
+   "options": "Legal Conflict Hit",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.status!='Draft'",
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "fieldname": "decision_notes",
+   "fieldtype": "Small Text",
+   "label": "Reasons"
+  },
+  {
+   "description": "Required to waive a conflict.",
+   "fieldname": "consent_document",
+   "fieldtype": "Attach",
+   "label": "Signed Consent / Waiver"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decided_by",
+   "fieldtype": "Link",
+   "label": "Decided By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decided_on",
+   "fieldtype": "Datetime",
+   "label": "Decided On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "label": "Opened As Matter",
+   "no_copy": 1,
+   "options": "Legal Matter",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Clients",
+ "name": "Legal Conflict Check",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Managing Partner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "prospective_client",
+ "track_changes": 1
+}

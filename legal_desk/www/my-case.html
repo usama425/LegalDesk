@@ -1,0 +1,178 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ld-web">
+	{% if not_available %}
+	<h1>{{ _("Not Available") }}</h1>
+	<div class="ld-card">{{ _("This matter is not shared with your login.") }} <a href="/my-cases">{{ _("Back to My Cases") }}</a></div>
+	{% else %}
+	{% set m = matter %}
+	<div class="ld-web__head">
+		<div>
+			<div class="ld-web__muted">{{ m.name }} · {{ m.practice_area }}{% if m.case_number %} · {{ _("Case No.") }} {{ m.case_number }}{% endif %}</div>
+			<h1>{{ m.matter_title }}</h1>
+		</div>
+		<span class="ld-pill ld-pill--{{ 'green' if m.status == 'Open' else 'gray' if m.status == 'Closed' else 'yellow' }}">{{ _(m.status) }}{% if m.stage %} · {{ _(m.stage) }}{% endif %}</span>
+	</div>
+
+	<div class="ld-web__columns">
+		<div class="ld-web__main">
+			{% if m.client_status %}
+			<div class="ld-card ld-card--notice">
+				<div class="ld-card__title">{{ _("Where things stand") }}</div>
+				<div class="ld-pre">{{ m.client_status }}</div>
+			</div>
+			{% endif %}
+
+			<div class="ld-card">
+				<div class="ld-card__title">{{ _("Coming up") }}</div>
+				{% for h in upcoming %}
+				<div class="ld-event">
+					<div class="ld-event__date"><b>{{ frappe.format(h.hearing_date, "Date") }}</b><span>{{ h.start_time }}</span></div>
+					<div><b>{{ _(h.hearing_type) }}</b><div class="ld-web__muted">{{ h.court }}{% if h.courtroom %} · {{ h.courtroom }}{% endif %}</div></div>
+				</div>
+				{% else %}
+				<p class="ld-web__muted">{{ _("No hearings are scheduled at the moment.") }}</p>
+				{% endfor %}
+			</div>
+
+			<div class="ld-card">
+				<div class="ld-card__title">{{ _("Updates") }}</div>
+				{% for u in updates %}
+				<div class="ld-update {% if u.visibility == 'From Client' %}ld-update--mine{% endif %}">
+					<div class="ld-update__head"><b>{{ u.title }}</b><span class="ld-web__muted">{{ frappe.format(u.update_date, "Date") }}</span></div>
+					{% if u.details %}<div class="ld-pre">{{ u.details }}</div>{% endif %}
+				</div>
+				{% else %}
+				<p class="ld-web__muted">{{ _("No updates yet.") }}</p>
+				{% endfor %}
+				<form class="ld-message" autocomplete="off">
+					<label for="ld-message-text">{{ _("Send a message to your legal team") }}</label>
+					<textarea id="ld-message-text" class="form-control" rows="3" maxlength="5000" required></textarea>
+					<button type="submit" class="btn btn-primary btn-sm">{{ _("Send") }}</button>
+				</form>
+			</div>
+
+			{% if past %}
+			<div class="ld-card">
+				<div class="ld-card__title">{{ _("Past hearings") }}</div>
+				{% for h in past %}
+				<div class="ld-event">
+					<div class="ld-event__date"><b>{{ frappe.format(h.hearing_date, "Date") }}</b><span>{{ _(h.status) }}</span></div>
+					<div><b>{{ _(h.hearing_type) }}</b> · <span class="ld-web__muted">{{ h.court }}</span>
+						{% if h.outcome_type %}<div>{{ _(h.outcome_type) }}</div>{% endif %}
+						{% if h.outcome %}<div class="ld-web__muted ld-pre">{{ h.outcome }}</div>{% endif %}
+					</div>
+				</div>
+				{% endfor %}
+			</div>
+			{% endif %}
+		</div>
+
+		<div class="ld-web__side">
+			{% if lawyer %}
+			<div class="ld-card">
+				<div class="ld-card__title">{{ _("Your lawyer") }}</div>
+				<div><b>{{ lawyer.full_name }}</b></div>
+				{% if lawyer.email %}<div><a href="mailto:{{ lawyer.email }}">{{ lawyer.email }}</a></div>{% endif %}
+				{% if lawyer.phone %}<div><a href="tel:{{ lawyer.phone }}">{{ lawyer.phone }}</a></div>{% endif %}
+			</div>
+			{% endif %}
+
+			{% if show_trust or invoices %}
+			<div class="ld-card">
+				<div class="ld-card__title">{{ _("Money") }}</div>
+				{% if show_trust %}<div class="ld-fact"><span>{{ _("Held for you in trust") }}</span><b>{{ frappe.format(m.trust_balance, "Currency") }}</b></div>{% endif %}
+				{% for inv in invoices %}
+				<div class="ld-fact">
+					<span><a href="/api/method/legal_desk.portal_api.download_invoice?name={{ inv.name | urlencode }}">{{ inv.name }}</a> · {{ frappe.format(inv.invoice_date, "Date") }}</span>
+					<b>{% if inv.outstanding_amount > 0 %}{{ frappe.format(inv.outstanding_amount, "Currency") }} {{ _("to pay") }}{% else %}{{ _(inv.status) }}{% endif %}</b>
+				</div>
+				{% endfor %}
+			</div>
+			{% endif %}
+
+			<div class="ld-card">
+				<div class="ld-card__title">{{ _("Documents") }}</div>
+				{% for d in documents %}
+				<a class="ld-doc" href="/api/method/legal_desk.portal_api.download_document?name={{ d.name | urlencode }}">
+					<span class="ld-doc__title">{{ d.title }}</span>
+					<span class="ld-web__muted">{{ _(d.category or "") }}{% if d.document_date %} · {{ frappe.format(d.document_date, "Date") }}{% endif %}{% if d.version and d.version > 1 %} · v{{ d.version }}{% endif %}{% if d.size_label %} · {{ d.size_label }}{% endif %}{% if d.uploaded_by_client %} · {{ _("sent by you") }}{% endif %}</span>
+				</a>
+				{% else %}
+				<p class="ld-web__muted">{{ _("No documents shared yet.") }}</p>
+				{% endfor %}
+				{% if can_upload %}
+				<form class="ld-upload" autocomplete="off">
+					<label for="ld-upload-file">{{ _("Send us a document") }}</label>
+					<input id="ld-upload-title" class="form-control" type="text" maxlength="140" placeholder="{{ _('What is it? (optional)') }}">
+					<input id="ld-upload-file" class="form-control" type="file" accept="{{ accept }}" required>
+					<div class="ld-web__muted ld-small">{{ _("Up to {0} MB.").format(max_upload_mb) }}</div>
+					<button type="submit" class="btn btn-default btn-sm">{{ _("Upload") }}</button>
+				</form>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if not not_available %}
+{%- set messages = {"sent": _("Message sent. Your legal team has been notified."), "uploaded": _("Thank you. {0} has been sent to your legal team."), "too_big": _("This file is larger than {0} MB.").format(max_upload_mb), "choose": _("Choose a file first.")} -%}
+<script>
+frappe.ready(() => {
+	const T = {{ messages | tojson }};
+	const MATTER = {{ matter.name | tojson }};
+	const MAX_BYTES = {{ max_upload_mb | int }} * 1024 * 1024;
+	const reload = () => setTimeout(() => window.location.reload(), 1500);
+
+	const message = document.querySelector(".ld-message");
+	if (message) {
+		message.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const text = document.getElementById("ld-message-text").value.trim();
+			if (!text) return;
+			frappe.call({
+				method: "legal_desk.portal_api.send_message",
+				type: "POST",
+				freeze: true,
+				args: { matter: MATTER, message: text },
+				callback(r) {
+					if (!r.message) return;
+					frappe.msgprint(T.sent);
+					reload();
+				},
+			});
+		});
+	}
+
+	const upload = document.querySelector(".ld-upload");
+	if (upload) {
+		upload.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const file = document.getElementById("ld-upload-file").files[0];
+			if (!file) return frappe.msgprint(T.choose);
+			if (file.size > MAX_BYTES) return frappe.msgprint(T.too_big);
+			const reader = new FileReader();
+			reader.onload = () => {
+				frappe.call({
+					method: "legal_desk.portal_api.upload_document",
+					type: "POST",
+					freeze: true,
+					args: { matter: MATTER, title: document.getElementById("ld-upload-title").value || file.name, file_name: file.name, data: reader.result },
+					callback(r) {
+						if (!r.message) return;
+						frappe.msgprint(T.uploaded.replace("{0}", frappe.utils.escape_html(r.message.title)));
+						reload();
+					},
+				});
+			};
+			reader.readAsDataURL(file);
+		});
+	}
+});
+</script>
+{% endif %}
+{% endblock %}

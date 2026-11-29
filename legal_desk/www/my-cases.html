@@ -1,0 +1,59 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ld-web">
+	<div class="ld-web__head">
+		<div>
+			<h1>{{ _("My Cases") }}</h1>
+			<p class="ld-web__muted">{{ _("Where each of your matters stands, what is coming up and what we have shared with you.") }}</p>
+		</div>
+	</div>
+
+	{% if portal_off %}
+	<div class="ld-card">{{ _("The client portal is not available right now. Please contact your lawyer directly.") }}</div>
+	{% elif not matters %}
+	<div class="ld-card">{{ _("No matters are shared with you yet. Your lawyer will let you know when your case is available here.") }}</div>
+	{% else %}
+
+	{% if invoices %}
+	<div class="ld-card ld-card--notice">
+		<div class="ld-card__title">{{ _("Invoices to pay") }} · {{ frappe.format(owed, "Currency") }}</div>
+		<table class="ld-web__table">
+			<thead><tr><th>{{ _("Invoice") }}</th><th>{{ _("Matter") }}</th><th>{{ _("Due") }}</th><th class="text-right">{{ _("Total") }}</th><th class="text-right">{{ _("To Pay") }}</th><th></th></tr></thead>
+			<tbody>
+			{% for inv in invoices %}
+			<tr>
+				<td>{{ inv.name }}</td>
+				<td>{{ inv.matter_title }}</td>
+				<td>{{ frappe.format(inv.due_date, "Date") }}{% if inv.status == "Overdue" %} <span class="ld-pill ld-pill--red">{{ _("Overdue") }}</span>{% endif %}</td>
+				<td class="text-right">{{ frappe.format(inv.grand_total, "Currency") }}</td>
+				<td class="text-right"><b>{{ frappe.format(inv.outstanding_amount, "Currency") }}</b></td>
+				<td class="text-right"><a href="/api/method/legal_desk.portal_api.download_invoice?name={{ inv.name | urlencode }}">{{ _("PDF") }}</a></td>
+			</tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% endif %}
+
+	<div class="ld-web__grid">
+		{% for m in matters %}
+		<a class="ld-card ld-matter-card" href="/my-case?matter={{ m.name | urlencode }}">
+			<div class="ld-matter-card__top">
+				<span class="ld-pill ld-pill--{{ 'green' if m.status == 'Open' else 'gray' if m.status == 'Closed' else 'yellow' }}">{{ _(m.status) }}</span>
+				<span class="ld-web__muted">{{ m.name }}</span>
+			</div>
+			<div class="ld-matter-card__title">{{ m.matter_title }}</div>
+			<div class="ld-web__muted">{{ m.practice_area }}{% if m.stage %} · {{ _(m.stage) }}{% endif %}{% if m.client_name %} · {{ m.client_name }}{% endif %}</div>
+			{% if m.client_status %}<div class="ld-matter-card__status">{{ m.client_status }}</div>{% endif %}
+			<div class="ld-matter-card__facts">
+				{% if m.next_hearing %}<div><span>{{ _("Next hearing") }}</span><b>{{ frappe.format(m.next_hearing, "Date") }}</b></div>{% endif %}
+				{% if m.lawyer %}<div><span>{{ _("Your lawyer") }}</span><b>{{ m.lawyer }}</b></div>{% endif %}
+				{% if show_trust and m.trust_balance %}<div><span>{{ _("Held in trust") }}</span><b>{{ frappe.format(m.trust_balance, "Currency") }}</b></div>{% endif %}
+			</div>
+		</a>
+		{% endfor %}
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

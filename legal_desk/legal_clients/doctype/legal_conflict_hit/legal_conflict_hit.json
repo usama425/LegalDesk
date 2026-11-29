@@ -1,0 +1,118 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "search_term",
+  "term_role",
+  "matched_name",
+  "source",
+  "reference_doctype",
+  "reference_name",
+  "matter",
+  "matter_status",
+  "matched_role",
+  "similarity",
+  "conflict_type"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "search_term",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name Checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "term_role",
+   "fieldtype": "Data",
+   "label": "As",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "matched_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Matches",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Found In",
+   "options": "Client\nClient Alias\nClient Related Party\nMatter Party\nParty Alias",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Record Type",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Record",
+   "options": "reference_doctype",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Matter",
+   "options": "Legal Matter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "matter_status",
+   "fieldtype": "Data",
+   "label": "Matter Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "matched_role",
+   "fieldtype": "Data",
+   "label": "Their Role There",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "similarity",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Similarity",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "conflict_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Assessment",
+   "options": "Direct Conflict\nFormer Client\nRelated Party\nPossible Match\nExisting Client",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Clients",
+ "name": "Legal Conflict Hit",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

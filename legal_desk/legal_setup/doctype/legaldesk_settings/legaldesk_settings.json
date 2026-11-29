@@ -1,0 +1,436 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "firm_name",
+  "firm_id",
+  "logo",
+  "column_break_3",
+  "phone",
+  "email",
+  "website",
+  "column_break_4",
+  "address",
+  "tab_break_5",
+  "section_break_6",
+  "billing_increment",
+  "rounding",
+  "column_break_7",
+  "max_hours_per_day",
+  "lock_time_after_days",
+  "allow_future_time",
+  "section_break_8",
+  "default_hourly_rate",
+  "payment_terms_days",
+  "column_break_9",
+  "tax_rate",
+  "tax_on_expenses",
+  "column_break_10",
+  "invoice_notes",
+  "section_break_11",
+  "invoice_reminder_days",
+  "column_break_12",
+  "budget_alert_percent",
+  "tab_break_13",
+  "section_break_14",
+  "require_conflict_check",
+  "lawyers_can_clear",
+  "column_break_15",
+  "conflict_threshold",
+  "tab_break_16",
+  "section_break_17",
+  "hearing_reminder_days",
+  "client_hearing_reminder_days",
+  "deadline_reminder_days",
+  "column_break_18",
+  "send_daily_digest",
+  "court_weekend_days",
+  "tab_break_19",
+  "section_break_20",
+  "enable_client_portal",
+  "allow_client_uploads",
+  "max_upload_mb",
+  "column_break_21",
+  "show_invoices_on_portal",
+  "show_trust_on_portal"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Firm"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Firm"
+  },
+  {
+   "default": "LegalDesk Law Firm",
+   "description": "Shown on invoices, letters, emails and the client portal.",
+   "fieldname": "firm_name",
+   "fieldtype": "Data",
+   "label": "Firm Name"
+  },
+  {
+   "description": "Usually the firm's tax number; used in LEDES invoice files.",
+   "fieldname": "firm_id",
+   "fieldtype": "Data",
+   "label": "Law Firm ID"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "tab_break_5",
+   "fieldtype": "Tab Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Time"
+  },
+  {
+   "default": "0.1",
+   "description": "0.1 = six-minute units. Hours worked are rounded to this when billed.",
+   "fieldname": "billing_increment",
+   "fieldtype": "Float",
+   "label": "Billing Increment (Hours)",
+   "precision": "2"
+  },
+  {
+   "default": "Up",
+   "fieldname": "rounding",
+   "fieldtype": "Select",
+   "label": "Round Hours",
+   "options": "Up\nNearest"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "16",
+   "fieldname": "max_hours_per_day",
+   "fieldtype": "Float",
+   "label": "Most Hours One Person Can Record in a Day",
+   "precision": "1"
+  },
+  {
+   "default": "0",
+   "description": "Only managing partners and accounts can add or change older entries. 0 = no lock.",
+   "fieldname": "lock_time_after_days",
+   "fieldtype": "Int",
+   "label": "Lock Time Entries Older Than (Days)"
+  },
+  {
+   "fieldname": "allow_future_time",
+   "fieldtype": "Check",
+   "label": "Allow Time Entries in the Future"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Invoices"
+  },
+  {
+   "default": "200",
+   "description": "Used for timekeepers without their own rate.",
+   "fieldname": "default_hourly_rate",
+   "fieldtype": "Currency",
+   "label": "Default Hourly Rate"
+  },
+  {
+   "default": "30",
+   "fieldname": "payment_terms_days",
+   "fieldtype": "Int",
+   "label": "Payment Terms (Days)"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "VAT / GST on fees. 0 = no tax.",
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate (%)"
+  },
+  {
+   "fieldname": "tax_on_expenses",
+   "fieldtype": "Check",
+   "label": "Tax Expenses Too"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Thank you for your instructions. Please quote the invoice number with your payment.",
+   "fieldname": "invoice_notes",
+   "fieldtype": "Small Text",
+   "label": "Invoice Notes"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Collections"
+  },
+  {
+   "default": "7,30",
+   "description": "Comma-separated. Empty = no reminders.",
+   "fieldname": "invoice_reminder_days",
+   "fieldtype": "Data",
+   "label": "Remind Clients About Overdue Invoices (Days After Due)"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "80",
+   "fieldname": "budget_alert_percent",
+   "fieldtype": "Percent",
+   "label": "Warn When a Matter Reaches (%) of Its Budget"
+  },
+  {
+   "fieldname": "tab_break_13",
+   "fieldtype": "Tab Break",
+   "label": "Conflicts"
+  },
+  {
+   "description": "Every new matter is checked against all clients (with their other names and related parties) and every party on every matter.",
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Conflict of Interest Checks"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_conflict_check",
+   "fieldtype": "Check",
+   "label": "A Matter Needs a Cleared Conflict Check Before It Opens"
+  },
+  {
+   "default": "0",
+   "fieldname": "lawyers_can_clear",
+   "fieldtype": "Check",
+   "label": "Lawyers Can Decide Conflict Checks (Not Just Managing Partners)"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "80",
+   "fieldname": "conflict_threshold",
+   "fieldtype": "Percent",
+   "label": "Names Count as a Possible Match From (%) Similarity"
+  },
+  {
+   "fieldname": "tab_break_16",
+   "fieldtype": "Tab Break",
+   "label": "Calendar"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Reminders"
+  },
+  {
+   "default": "7,1",
+   "fieldname": "hearing_reminder_days",
+   "fieldtype": "Data",
+   "label": "Remind the Team (Days Before a Hearing)"
+  },
+  {
+   "default": "3",
+   "description": "Only for hearings where 'Remind the Client' is ticked.",
+   "fieldname": "client_hearing_reminder_days",
+   "fieldtype": "Data",
+   "label": "Remind the Client (Days Before a Hearing)"
+  },
+  {
+   "default": "7,3,1",
+   "fieldname": "deadline_reminder_days",
+   "fieldtype": "Data",
+   "label": "Remind About Deadlines (Days Before)"
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_daily_digest",
+   "fieldtype": "Check",
+   "label": "Email Each Lawyer Their Diary Every Morning"
+  },
+  {
+   "default": "Saturday\nSunday",
+   "description": "One day per line; a court can have its own.",
+   "fieldname": "court_weekend_days",
+   "fieldtype": "Small Text",
+   "label": "Courts Are Closed On"
+  },
+  {
+   "fieldname": "tab_break_19",
+   "fieldtype": "Tab Break",
+   "label": "Client Portal"
+  },
+  {
+   "description": "Clients see their matters at <b>/my-cases</b>: status, hearings, updates, shared documents and invoices.",
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Client Portal"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_client_portal",
+   "fieldtype": "Check",
+   "label": "Clients Can Use the Portal"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_client_uploads",
+   "fieldtype": "Check",
+   "label": "Clients Can Upload Documents"
+  },
+  {
+   "default": "10",
+   "fieldname": "max_upload_mb",
+   "fieldtype": "Int",
+   "label": "Largest Upload (MB)"
+  },
+  {
+   "fieldname": "column_break_21",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_invoices_on_portal",
+   "fieldtype": "Check",
+   "label": "Show Invoices"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_trust_on_portal",
+   "fieldtype": "Check",
+   "label": "Show Trust Balances"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Setup",
+ "name": "LegalDesk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Managing Partner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

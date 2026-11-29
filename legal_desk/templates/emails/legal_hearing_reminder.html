@@ -1,0 +1,23 @@
+{%- set label = "color:#6b7280;padding:6px 14px 6px 0;vertical-align:top" -%}
+<p>{{ _("Hello,") }}</p>
+{% if for_client %}
+<p>{{ _("This is a reminder that your matter {0} has a hearing {1}.").format("<b>" ~ doc.matter_title ~ "</b>", when) }}</p>
+{% else %}
+<p>{{ _("Hearing {0} on {1}.").format(when, "<b>" ~ doc.matter_title ~ "</b>") }}</p>
+{% endif %}
+<table style="border-collapse:collapse;margin:12px 0">
+	<tr><td style="{{ label }}">{{ _("When") }}</td><td><b>{{ frappe.format(doc.hearing_date, "Date") }} {{ start }}</b></td></tr>
+	<tr><td style="{{ label }}">{{ _("Court") }}</td><td>{{ doc.court }}{% if doc.courtroom %}, {{ doc.courtroom }}{% endif %}</td></tr>
+	<tr><td style="{{ label }}">{{ _("Type") }}</td><td>{{ _(doc.hearing_type) }}</td></tr>
+	{% if doc.case_number %}<tr><td style="{{ label }}">{{ _("Case No.") }}</td><td>{{ doc.case_number }}</td></tr>{% endif %}
+	{% if not for_client and doc.judge %}<tr><td style="{{ label }}">{{ _("Judge") }}</td><td>{{ doc.judge }}</td></tr>{% endif %}
+</table>
+{% if not for_client and doc.agenda %}<p><b>{{ _("Agenda") }}</b><br><span style="white-space:pre-line">{{ doc.agenda }}</span></p>{% endif %}
+{% if for_client %}
+<p>{{ _("Your lawyer will be in touch if you need to attend or bring anything.") }}
+{% if firm.phone %}{{ _("Questions? Reply to this email or call us on {0}.").format(firm.phone) }}{% else %}{{ _("Questions? Just reply to this email.") }}{% endif %}</p>
+{% if firm.portal_on %}<p><a href="{{ link }}">{{ _("See your case online") }}</a></p>{% endif %}
+{% else %}
+<p><a href="{{ link }}">{{ _("Open the hearing") }}</a></p>
+{% endif %}
+<p>{{ firm.name }}</p>

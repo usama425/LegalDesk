@@ -1,0 +1,9 @@
+<p>{{ _("Hello,") }}</p>
+<p>{{ _("There is an update on your matter {0}.").format("<b>" ~ doc.matter_title ~ "</b>") }}</p>
+<div style="border-left:3px solid #1e3a8a;padding:10px 14px;background:#f8fafc;margin:14px 0">
+	<b>{{ doc.title }}</b>
+	{% if doc.details %}<div style="white-space:pre-line;margin-top:6px">{{ doc.details }}</div>{% endif %}
+</div>
+{% if firm.portal_on %}<p><a href="{{ link }}">{{ _("See your case online") }}</a></p>{% endif %}
+<p>{% if firm.phone %}{{ _("Questions? Reply to this email or call us on {0}.").format(firm.phone) }}{% else %}{{ _("Questions? Just reply to this email.") }}{% endif %}</p>
+<p>{{ firm.name }}</p>

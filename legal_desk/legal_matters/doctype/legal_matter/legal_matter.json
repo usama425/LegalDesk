@@ -1,0 +1,608 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-12 10:00:00.000000",
+ "default_print_format": "LegalDesk Matter Report",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "matter_title",
+  "client",
+  "client_name",
+  "practice_area",
+  "column_break_2",
+  "status",
+  "open_date",
+  "close_date",
+  "close_reason",
+  "column_break_3",
+  "responsible_lawyer",
+  "originating_lawyer",
+  "conflict_check",
+  "conflict_status",
+  "responsible_user",
+  "originating_user",
+  "section_break_4",
+  "description",
+  "section_break_5",
+  "court",
+  "case_number",
+  "judge",
+  "column_break_6",
+  "filing_date",
+  "stage",
+  "column_break_7",
+  "next_hearing",
+  "next_deadline",
+  "section_break_8",
+  "parties",
+  "tab_break_9",
+  "section_break_10",
+  "team",
+  "section_break_11",
+  "confidential",
+  "column_break_12",
+  "walled_users",
+  "tab_break_13",
+  "section_break_14",
+  "billing_type",
+  "fixed_fee",
+  "fee_cap",
+  "contingency_percent",
+  "column_break_15",
+  "default_rate",
+  "discount_percent",
+  "column_break_16",
+  "budget_amount",
+  "budget_hours",
+  "section_break_17",
+  "rate_overrides",
+  "section_break_18",
+  "client_reference",
+  "billing_email",
+  "section_break_19",
+  "total_hours",
+  "unbilled_amount",
+  "billed_amount",
+  "column_break_20",
+  "collected_amount",
+  "outstanding_amount",
+  "trust_balance",
+  "column_break_21",
+  "budget_used_percent",
+  "last_activity",
+  "budget_alert_sent",
+  "tab_break_22",
+  "show_on_portal",
+  "client_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Matter"
+  },
+  {
+   "default": "MAT-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "MAT-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "matter_title",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Matter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Client",
+   "options": "Legal Client",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client.client_name",
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Client Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "practice_area",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Practice Area",
+   "options": "Legal Practice Area",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "Intake",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Intake\nOpen\nOn Hold\nClosed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_date",
+   "fieldtype": "Date",
+   "label": "Opened On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "close_date",
+   "fieldtype": "Date",
+   "label": "Closed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "close_reason",
+   "fieldtype": "Select",
+   "label": "Outcome",
+   "no_copy": 1,
+   "options": "\nWon\nLost\nSettled\nWithdrawn\nCompleted\nReferred Out\nOther",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "responsible_lawyer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Responsible Lawyer",
+   "options": "Legal Timekeeper",
+   "reqd": 1
+  },
+  {
+   "fieldname": "originating_lawyer",
+   "fieldtype": "Link",
+   "label": "Brought In By",
+   "options": "Legal Timekeeper"
+  },
+  {
+   "fieldname": "conflict_check",
+   "fieldtype": "Link",
+   "label": "Conflict Check",
+   "options": "Legal Conflict Check"
+  },
+  {
+   "fetch_from": "conflict_check.status",
+   "fieldname": "conflict_status",
+   "fieldtype": "Data",
+   "label": "Conflict Check Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "responsible_user",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Responsible User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "originating_user",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Originating User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Court and Case"
+  },
+  {
+   "fieldname": "court",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Court",
+   "options": "Legal Court"
+  },
+  {
+   "fieldname": "case_number",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_standard_filter": 1,
+   "label": "Case Number"
+  },
+  {
+   "fieldname": "judge",
+   "fieldtype": "Data",
+   "label": "Judge"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "filing_date",
+   "fieldtype": "Date",
+   "label": "Filed On"
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Stage",
+   "options": "\nPre-Action\nPleadings\nDiscovery and Evidence\nTrial\nJudgment\nAppeal\nEnforcement\nSettlement\nAdvisory\nTransaction"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_hearing",
+   "fieldtype": "Datetime",
+   "label": "Next Hearing",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_deadline",
+   "fieldtype": "Date",
+   "label": "Next Deadline",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "The other side, their lawyers, witnesses and experts. Tick Adverse for everyone the client is against: conflict checks rely on it.",
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Parties"
+  },
+  {
+   "fieldname": "parties",
+   "fieldtype": "Table",
+   "label": "Parties",
+   "options": "Legal Matter Party"
+  },
+  {
+   "fieldname": "tab_break_9",
+   "fieldtype": "Tab Break",
+   "label": "Team and Access"
+  },
+  {
+   "description": "Lawyers and staff who see this matter. The responsible lawyer always does.",
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Team"
+  },
+  {
+   "fieldname": "team",
+   "fieldtype": "Table",
+   "label": "Team",
+   "options": "Legal Matter Team"
+  },
+  {
+   "description": "A confidential matter is visible only to its team. Screened users never see the matter or anything in it, whatever their role.",
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Ethical Wall"
+  },
+  {
+   "fieldname": "confidential",
+   "fieldtype": "Check",
+   "label": "Confidential (Team Only)"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "walled_users",
+   "fieldtype": "Table",
+   "label": "Screened Users",
+   "options": "Legal Matter Wall"
+  },
+  {
+   "fieldname": "tab_break_13",
+   "fieldtype": "Tab Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Fee Arrangement"
+  },
+  {
+   "default": "Hourly",
+   "fieldname": "billing_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Billing",
+   "options": "Hourly\nFixed Fee\nCapped Fee\nContingency\nPro Bono",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.billing_type=='Fixed Fee'",
+   "fieldname": "fixed_fee",
+   "fieldtype": "Currency",
+   "label": "Fixed Fee",
+   "mandatory_depends_on": "eval:doc.billing_type=='Fixed Fee'"
+  },
+  {
+   "depends_on": "eval:doc.billing_type=='Capped Fee'",
+   "fieldname": "fee_cap",
+   "fieldtype": "Currency",
+   "label": "Fee Cap",
+   "mandatory_depends_on": "eval:doc.billing_type=='Capped Fee'"
+  },
+  {
+   "depends_on": "eval:doc.billing_type=='Contingency'",
+   "fieldname": "contingency_percent",
+   "fieldtype": "Percent",
+   "label": "Contingency Fee (%)"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Replaces everyone's standard rate on this matter (individual rates below win).",
+   "fieldname": "default_rate",
+   "fieldtype": "Currency",
+   "label": "Matter Hourly Rate"
+  },
+  {
+   "description": "Empty = the client's standard discount.",
+   "fieldname": "discount_percent",
+   "fieldtype": "Percent",
+   "label": "Discount (%)"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "budget_amount",
+   "fieldtype": "Currency",
+   "label": "Fee Budget"
+  },
+  {
+   "fieldname": "budget_hours",
+   "fieldtype": "Float",
+   "label": "Hours Budget",
+   "precision": "1"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Rates on This Matter"
+  },
+  {
+   "fieldname": "rate_overrides",
+   "fieldtype": "Table",
+   "label": "Rates",
+   "options": "Legal Matter Rate"
+  },
+  {
+   "fieldname": "section_break_18",
+   "fieldtype": "Section Break",
+   "label": "Client's References"
+  },
+  {
+   "description": "Printed on invoices; CLIENT_MATTER_ID in LEDES.",
+   "fieldname": "client_reference",
+   "fieldtype": "Data",
+   "label": "Client's Matter Number"
+  },
+  {
+   "description": "Empty = the client's billing email.",
+   "fieldname": "billing_email",
+   "fieldtype": "Data",
+   "label": "Send Invoices To",
+   "options": "Email"
+  },
+  {
+   "description": "Kept up to date automatically.",
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_hours",
+   "fieldtype": "Float",
+   "label": "Hours Recorded",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unbilled_amount",
+   "fieldtype": "Currency",
+   "label": "Unbilled Work",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "billed_amount",
+   "fieldtype": "Currency",
+   "label": "Billed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "collected_amount",
+   "fieldtype": "Currency",
+   "label": "Collected",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Owed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "trust_balance",
+   "fieldtype": "Currency",
+   "label": "Held in Trust",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_21",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "budget_used_percent",
+   "fieldtype": "Percent",
+   "label": "Budget Used",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_activity",
+   "fieldtype": "Date",
+   "label": "Last Activity",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "budget_alert_sent",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Budget Alert Sent",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_22",
+   "fieldtype": "Tab Break",
+   "label": "Client Portal"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_portal",
+   "fieldtype": "Check",
+   "label": "Show on the Client Portal"
+  },
+  {
+   "description": "The headline the client sees at /my-cases. Matter Updates marked 'Client' appear below it.",
+   "fieldname": "client_status",
+   "fieldtype": "Small Text",
+   "label": "Status Message for the Client"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Legal Matters",
+ "name": "Legal Matter",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Managing Partner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accounts",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "matter_title,client_name,case_number",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "matter_title",
+ "track_changes": 1
+}

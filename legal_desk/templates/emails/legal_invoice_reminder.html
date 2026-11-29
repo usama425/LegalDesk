@@ -1,0 +1,6 @@
+<p>{{ _("Hello,") }}</p>
+<p>{{ _("Our records show that invoice {0} for {1}, due on {2}, is now {3} days overdue.").format("<b>" ~ doc.name ~ "</b>", doc.matter_title, frappe.format(doc.due_date, "Date"), overdue_days) }}</p>
+<p>{{ _("Balance to pay") }}: <b>{{ frappe.format(doc.outstanding_amount, "Currency") }}</b></p>
+<p>{{ _("If you have already paid, thank you, and please send us the payment reference so we can match it. Otherwise, please arrange payment at your earliest convenience. A copy of the invoice is attached.") }}</p>
+{% if firm.portal_on %}<p><a href="{{ link }}">{{ _("See your case and invoices online") }}</a></p>{% endif %}
+<p>{{ firm.name }}{% if firm.phone %} · {{ firm.phone }}{% endif %}{% if firm.email %} · {{ firm.email }}{% endif %}</p>
