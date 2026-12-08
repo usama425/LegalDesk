@@ -89,14 +89,13 @@ def validate_document(doc):
 		and before.checked_out_by
 		and before.checked_out_by != frappe.session.user
 		and not doc.flags.checkout
-	):
-		if not is_managing_partner():
-			frappe.throw(
-				_("{0} has checked this document out. Wait until it is checked in.").format(
-					before.checked_out_by
-				),
-				title=_("Checked Out"),
-			)
+	) and not is_managing_partner():
+		frappe.throw(
+			_("{0} has checked this document out. Wait until it is checked in.").format(
+				before.checked_out_by
+			),
+			title=_("Checked Out"),
+		)
 	if not doc.file:
 		frappe.throw(_("Attach the file."))
 	if not before:
