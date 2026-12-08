@@ -29,6 +29,5 @@ class LegalMatterUpdate(Document):
 			and self.visibility == "Client"
 			and cint(self.notify_client)
 			and not self.emailed
-		):
-			if emails.send_matter_update(self):
-				self.db_set("emailed", 1, update_modified=False)
+		) and emails.send_matter_update(self):
+			self.db_set("emailed", 1, update_modified=False)
