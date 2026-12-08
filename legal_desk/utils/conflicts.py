@@ -38,15 +38,15 @@ def build_index() -> list[dict]:
 				"matched_role": _("Client ({0})").format(_(row.status)),
 			}
 		)
-		for alias in _lines(row.aliases):
-			index.append(
-				{
-					**base,
-					"name": alias,
-					"source": "Client Alias",
-					"matched_role": _("Other name of client {0}").format(row.client_name),
-				}
-			)
+		index.extend(
+			{
+				**base,
+				"name": alias,
+				"source": "Client Alias",
+				"matched_role": _("Other name of client {0}").format(row.client_name),
+			}
+			for alias in _lines(row.aliases)
+		)
 	for row in frappe.get_all(
 		"Legal Client Related Party",
 		filters={"parenttype": "Legal Client"},
@@ -85,8 +85,7 @@ def build_index() -> list[dict]:
 			else role,
 		}
 		index.append({**base, "name": row.party_name, "source": "Matter Party"})
-		for alias in _lines(row.aliases):
-			index.append({**base, "name": alias, "source": "Party Alias"})
+		index.extend({**base, "name": alias, "source": "Party Alias"} for alias in _lines(row.aliases))
 	return index
 
 

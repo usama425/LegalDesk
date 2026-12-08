@@ -43,15 +43,14 @@ def invoice_summary(doc) -> dict:
 
 
 def matter_people(doc) -> dict:
-	parties = []
-	for row in doc.parties:
-		parties.append(
-			frappe._dict(
-				name=row.party_name or frappe.db.get_value("Legal Party", row.party, "party_name"),
-				role=row.role,
-				adverse=row.adverse,
-			)
+	parties = [
+		frappe._dict(
+			name=row.party_name or frappe.db.get_value("Legal Party", row.party, "party_name"),
+			role=row.role,
+			adverse=row.adverse,
 		)
+		for row in doc.parties
+	]
 	return {
 		"parties": parties,
 		"team": [
