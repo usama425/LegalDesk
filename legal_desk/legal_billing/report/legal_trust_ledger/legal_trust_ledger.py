@@ -45,8 +45,8 @@ def execute(filters=None):
 		data.append(
 			{
 				**row,
-				"money_in": effect if effect > 0 else 0,
-				"money_out": -effect if effect < 0 else 0,
+				"money_in": max(effect, 0),
+				"money_out": max(-effect, 0),
 				"balance": balances[row.matter],
 			}
 		)

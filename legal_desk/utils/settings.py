@@ -39,10 +39,9 @@ def tax_rules() -> tuple[float, bool]:
 
 
 def _days(text) -> tuple:
-	days = tuple(
+	return tuple(
 		line.strip().title() for line in (text or "").splitlines() if line.strip().title() in WEEKDAYS
 	)
-	return days
 
 
 def court_calendar(court: str | None) -> tuple[tuple, list]:
