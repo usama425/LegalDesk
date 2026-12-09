@@ -72,9 +72,9 @@ def timekeeper_for_user(user=None) -> str | None:
 # ---------------------------------------------------------------------------------------------- matter access
 def _team_sql(user_sql: str) -> str:
 	return (
-		"select parent from `tabLegal Matter Team` where parenttype = 'Legal Matter' and user = {0} "
-		"union select name from `tabLegal Matter` where responsible_user = {0} or originating_user = {0}"
-	).format(user_sql)
+		f"select parent from `tabLegal Matter Team` where parenttype = 'Legal Matter' and user = {user_sql} "
+		f"union select name from `tabLegal Matter` where responsible_user = {user_sql} or originating_user = {user_sql}"
+	)
 
 
 def matter_condition(column: str, user=None, billing: bool = False) -> str:
