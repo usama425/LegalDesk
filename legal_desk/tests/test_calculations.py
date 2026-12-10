@@ -9,6 +9,7 @@ except ImportError:  # Frappe 14 and 15
 
 from legal_desk.utils.calculations import (
 	add_court_days,
+	add_minutes,
 	add_sent,
 	aging_bucket,
 	budget_used,
@@ -26,6 +27,7 @@ from legal_desk.utils.calculations import (
 	is_court_day,
 	ledes_1998b,
 	money,
+	name_tokens,
 	normalize_name,
 	parse_day_list,
 	realization,
@@ -33,6 +35,7 @@ from legal_desk.utils.calculations import (
 	resolve_rate,
 	roll_to_court_day,
 	round_hours,
+	short_time,
 	similarity,
 	target_hours,
 	to_time,
@@ -246,3 +249,16 @@ class TestLedes(UnitTestCase):
 		discount = rows[4].rstrip("[]").split("|")
 		self.assertEqual((discount[9], discount[12]), ("IF", "-30.00"))
 		self.assertTrue(all(row.endswith("[]") for row in rows))
+
+
+class TestNamesAndTimes(UnitTestCase):
+	def test_name_tokens_drop_suffixes_titles_and_accents(self):
+		self.assertEqual(name_tokens("Smith & Sons (Pvt.) Ltd."), ["smith", "sons"])
+		self.assertEqual(name_tokens("Société Générale S.A."), ["societe", "generale"])
+		self.assertEqual(name_tokens(None), [])
+
+	def test_short_time_and_add_minutes(self):
+		self.assertEqual(short_time(time(9, 5)), "09:05")
+		self.assertEqual(short_time(timedelta(hours=14, minutes=30)), "14:30")
+		self.assertEqual(add_minutes(time(23, 30), 45), time(0, 15))
+		self.assertEqual(add_minutes(time(9, 0), None), time(9, 0))
