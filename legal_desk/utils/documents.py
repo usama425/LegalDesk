@@ -16,11 +16,11 @@ import zipfile
 
 import frappe
 from frappe import _
-from frappe.utils import cint, flt, now_datetime, nowdate
+from frappe.utils import cint, now_datetime, nowdate
 
 from legal_desk.utils.notify import notify
 from legal_desk.utils.permissions import is_managing_partner, require_matter_access
-from legal_desk.utils.settings import get_settings, setting
+from legal_desk.utils.settings import get_settings
 
 DOCUMENT = "Legal Document"
 CLIENT_EXTENSIONS = {
