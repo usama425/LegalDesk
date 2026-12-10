@@ -2,7 +2,10 @@
 
 from datetime import date, time, timedelta
 
-from frappe.tests.utils import FrappeTestCase
+try:
+	from frappe.tests import UnitTestCase
+except ImportError:  # Frappe 14 and 15
+	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 
 from legal_desk.utils.calculations import (
 	add_court_days,
@@ -42,14 +45,14 @@ FRI = date(2026, 3, 13)  # a Friday
 HOLIDAYS = [date(2026, 3, 16)]  # the Monday after
 
 
-class TestBasics(FrappeTestCase):
+class TestBasics(UnitTestCase):
 	def test_money_and_time(self):
 		self.assertEqual(money(2.675), 2.68)
 		self.assertEqual(to_time(timedelta(hours=9, minutes=30)), time(9, 30))
 		self.assertEqual(parse_day_list("1, 7,7"), [7, 1])
 
 
-class TestConflicts(FrappeTestCase):
+class TestConflicts(UnitTestCase):
 	def test_normalize(self):
 		self.assertEqual(normalize_name("The Acme Widgets, Ltd."), "acme widgets")
 		self.assertEqual(normalize_name("Société Générale S.A."), "societe generale")
@@ -104,7 +107,7 @@ class TestConflicts(FrappeTestCase):
 		)
 
 
-class TestCourtDays(FrappeTestCase):
+class TestCourtDays(UnitTestCase):
 	def test_court_days(self):
 		self.assertFalse(is_court_day(date(2026, 3, 14)))
 		self.assertFalse(is_court_day(date(2026, 3, 16), holidays=HOLIDAYS))
@@ -135,7 +138,7 @@ class TestCourtDays(FrappeTestCase):
 		self.assertEqual(add_sent("7", 1), "7,1")
 
 
-class TestBilling(FrappeTestCase):
+class TestBilling(UnitTestCase):
 	def test_rounding(self):
 		self.assertEqual(round_hours(0.33), 0.4)
 		self.assertEqual(round_hours(0.3), 0.3)
@@ -192,7 +195,7 @@ class TestBilling(FrappeTestCase):
 		)
 
 
-class TestTrust(FrappeTestCase):
+class TestTrust(UnitTestCase):
 	def test_trust_rules(self):
 		self.assertEqual(trust_effect("Deposit", 500), 500.0)
 		self.assertEqual(trust_effect("Refund to Client", 200), -200.0)
@@ -204,7 +207,7 @@ class TestTrust(FrappeTestCase):
 		self.assertEqual(trust_problem(900, "Deposit", 0)[0], "AMOUNT")
 
 
-class TestProductivity(FrappeTestCase):
+class TestProductivity(UnitTestCase):
 	def test_ratios(self):
 		self.assertEqual(target_hours(1460, date(2026, 1, 1), date(2026, 1, 31)), 124.0)
 		self.assertEqual(utilization(93, 124), 75.0)
@@ -214,7 +217,7 @@ class TestProductivity(FrappeTestCase):
 		self.assertEqual(realization(100, 0), 0.0)
 
 
-class TestLedes(FrappeTestCase):
+class TestLedes(UnitTestCase):
 	def test_ledes_1998b(self):
 		invoice = {
 			"invoice_date": date(2026, 3, 31), "invoice_number": "INV-2026-00001", "client_id": "NWT",
