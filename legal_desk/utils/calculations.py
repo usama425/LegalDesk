@@ -300,7 +300,7 @@ def round_hours(hours, increment=0.1, method="Up") -> float:
 	units = (
 		math.ceil(units - 1e-9)
 		if method == "Up"
-		else int(Decimal(str(units)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+		else int(Decimal(str(units)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
 	)
 	return round(max(units, 1) * increment, 2)
 
