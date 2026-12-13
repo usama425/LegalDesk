@@ -256,7 +256,7 @@ def matter_from_check(
 		{
 			"doctype": "Legal Matter",
 			"matter_title": matter_title
-			or "{0}: {1}".format(doc.prospective_client, practice_area or _("New Matter")),
+			or "{}: {}".format(doc.prospective_client, practice_area or _("New Matter")),
 			"client": client,
 			"practice_area": practice_area,
 			"responsible_lawyer": responsible_lawyer or timekeeper_for_user(),
